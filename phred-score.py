@@ -18,13 +18,6 @@ def phred_score_letter(score):
         score is a letter"""
 
     # phred_score = -10 * log10(proba_false)
-    # ascii_phred = ord( chr(phred_score)) - 33
-
-    real_ascii = ord(score) - 33
-    real_score = chr(real_ascii)
-    return(ord(real_score))
-
-print("score : \n")
 print(phred_score_letter("*"))
 
 assert phred_score_letter("*") == 9
@@ -84,6 +77,9 @@ scores_df_phred[1] = scores_df_phred[0].apply(len)
 print(scores_df_phred.head())
 print(scores_df_phred.dtypes)
 
+
+# nombre minimal de base par read.
 print("longeur minimale")
 min_len = scores_df_phred[1].min()
 print(min_len)
+
